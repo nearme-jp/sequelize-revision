@@ -1,7 +1,6 @@
 import { diffChars } from "diff";
 import omit from "lodash.omit";
 import omitBy from "lodash.omitby";
-import pick from "lodash.pick";
 import pickBy from "lodash.pickby";
 import snakeCase from "lodash.snakecase";
 import { DataTypes, Model, Sequelize } from "sequelize";
@@ -9,7 +8,7 @@ import type { ModelAttributes } from "sequelize";
 import type { ModelDefined, ModelStatic } from "sequelize/types/model";
 import type { F } from "ts-toolbelt";
 import { ulid } from "ulid";
-import { calcDelta, capitalizeFirstLetter, debugConsole, diffToString } from "./helpers.js";
+import { calcDelta, capitalizeFirstLetter, debugConsole, diffToString, pick } from "./helpers.js";
 import type { Revision, RevisionChange } from "./models.js";
 import { defaultOptions } from "./options.js";
 import type { Options, SequelizeRevisionOptions } from "./options.js";

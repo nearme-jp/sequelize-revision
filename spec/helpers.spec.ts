@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcDelta, capitalizeFirstLetter, debugConsole, diffToString } from "../src/helpers.js";
+import { calcDelta, capitalizeFirstLetter, debugConsole, diffToString, pick } from "../src/helpers.js";
 
 describe("capitalizeFirstLetter", () => {
   it("capitalizes empty string", () => {
@@ -232,5 +232,37 @@ describe("debugConsole", () => {
     expect(() => {
       debugConsole("logging revisions for", new URL("https://github.com/yujiosaka/sequelize-revision"));
     }).not.toThrow();
+  });
+});
+
+describe("pick", () => {
+  it("picks listed keys, given as an array or as separate arguments", () => {
+    expect(pick({ a: 1, b: 2, c: 3 }, ["a", "c"])).toEqual({ a: 1, c: 3 });
+    expect(pick({ a: 1, b: 2, c: 3 }, "a", ["b"])).toEqual({ a: 1, b: 2 });
+  });
+
+  it("ignores keys missing from the object", () => {
+    expect(pick({ a: 1 }, ["a", "missing"])).toEqual({ a: 1 });
+  });
+
+  it("returns an empty object for nullish sources", () => {
+    expect(pick(null, ["a"])).toEqual({});
+    expect(pick(undefined, ["a"])).toEqual({});
+  });
+
+  it("treats keys containing dots as plain property names", () => {
+    expect(pick({ "a.b": 1, a: { b: 2 } }, ["a.b"])).toEqual({ "a.b": 1 });
+    expect(pick({ a: { b: 2 } }, ["a.b"])).toEqual({});
+  });
+
+  it("does not pollute Object.prototype through a __proto__ path", () => {
+    const polluted = JSON.parse('{"__proto__":{"polluted":"yes"}}');
+    const res = pick(polluted, ["__proto__.polluted"]);
+    expect(res).toEqual({});
+    expect(({} as any).polluted).toBeUndefined();
+    expect((res as any).polluted).toBeUndefined();
+
+    pick(polluted, ["__proto__"]);
+    expect(({} as any).polluted).toBeUndefined();
   });
 });

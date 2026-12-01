@@ -3,6 +3,45 @@ import deepDiff from "deep-diff";
 
 const console = debug("sequelize-revision");
 
+/**
+ * Drop-in replacement for `lodash.pick@4.4.0` (which has an unfixed advisory, GHSA-p6mc-m468-83gw).
+ * Keys are used as plain property names (no deep paths), arrays/arguments/spreadable values in
+ * `props` are flattened one level, and inherited keys are picked too, as in lodash.
+ */
+export function pick(object: any, ...props: any[]): { [key: string]: any } {
+  if (object == null) return {};
+  const source = Object(object);
+  const result: { [key: string]: any } = {};
+  for (const prop of props) {
+    const list = isFlattenable(prop) ? Array.from(prop as ArrayLike<unknown>) : [prop];
+    for (const item of list) {
+      const key = toKey(item);
+      if (key in source) result[key as string] = source[key];
+    }
+  }
+  return result;
+}
+
+function isFlattenable(value: any): boolean {
+  if (Array.isArray(value) || (value && value[Symbol.isConcatSpreadable])) return true;
+  // `arguments` object: an array-like carrying an own `callee`.
+  return (
+    !!value &&
+    typeof value === "object" &&
+    Object.prototype.toString.call(value) === "[object Arguments]" &&
+    Number.isSafeInteger(value.length) &&
+    value.length >= 0
+  );
+}
+
+function toKey(value: any): string | symbol {
+  if (typeof value === "string" || typeof value === "symbol") return value;
+  if (typeof value === "object" && value !== null && Object.prototype.toString.call(value) === "[object Symbol]") {
+    return value as symbol;
+  }
+  return Object.is(value, -0) ? "-0" : `${value}`;
+}
+
 export function capitalizeFirstLetter(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }

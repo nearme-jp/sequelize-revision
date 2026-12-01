@@ -1,6 +1,6 @@
 {
   "name": "sequelize-revision",
-  "version": "9.1.2",
+  "version": "9.1.2-nearme.1",
   "description": "Track revisions of your Sequelize models, revert them to any revision or restore them after being destroyed. Written in TypeScript and can be used with sequelize-typescript.",
   "exports": {
     ".": {
@@ -55,7 +55,6 @@
     "diff": "5.2.0",
     "lodash.omit": "4.5.0",
     "lodash.omitby": "4.6.0",
-    "lodash.pick": "4.4.0",
     "lodash.pickby": "4.6.0",
     "lodash.snakecase": "4.1.1",
     "ts-toolbelt": "9.6.0",
@@ -75,7 +74,6 @@
     "@types/diff": "5.2.1",
     "@types/lodash.omit": "4.5.9",
     "@types/lodash.omitby": "4.6.9",
-    "@types/lodash.pick": "4.4.9",
     "@types/lodash.pickby": "4.6.9",
     "@types/lodash.snakecase": "4.1.9",
     "@types/node": "20.12.12",
